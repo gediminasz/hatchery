@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hatchery"
+version = "0.2.0"
+description = "A small collection of browser-based utilities"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.50,<2",
+    "yt-dlp[default]>=2025.11.12",
+]
+
+[project.scripts]
+hatchery = "hatchery.cli:main"
