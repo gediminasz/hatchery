@@ -9,6 +9,8 @@ def main() -> None:
     sys.argv[1:1] = [
         "run",
         str(app),
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
         "--server.headless=true",
         "--browser.gatherUsageStats=false",
     ]
