@@ -9,5 +9,5 @@ Run `make start` from the checkout and open <http://localhost:8501>.
 ## Server
 
 ```sh
-uvx --from git+https://github.com/gediminasz/hatchery.git hatchery
+uvx --from https://github.com/gediminasz/hatchery/archive/HEAD.tar.gz hatchery
 ```
