@@ -1,16 +1,16 @@
 # Hatchery
 
-Hatchery is a Streamlit app for small browser-based utilities. The video downloader is the first one. Paste a Facebook or YouTube link into the 🔗 field, click ▶️ to prepare the video, then click ⬇️ to save the MP4. Hatchery disables Streamlit’s first-run email prompt and usage tracking.
+Hatchery is a Streamlit app for small browser-based utilities. The video downloader is the first one. Paste a Facebook or YouTube link into the link field, click the play icon to prepare the video, then click the download icon to save the MP4. Hatchery disables Streamlit’s first-run email prompt and usage tracking.
 
 ## Run locally
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), [FFmpeg](https://ffmpeg.org/download.html), and [Deno](https://docs.deno.com/runtime/getting_started/installation/). Make sure `uvx`, `ffmpeg`, and `deno` are on your PATH. From this checkout, run:
 
 ```sh
-uvx --from . hatchery --server.address 127.0.0.1
+uvx --with-editable . streamlit run hatchery/app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false --server.runOnSave true
 ```
 
-If you have Make installed, `make start` runs the same command.
+If you have Make installed, `make start` runs the same command. Streamlit watches the files in your checkout and reloads the open app when you save.
 
 Open <http://localhost:8501>. Press Ctrl+C in the terminal to stop the app.
 

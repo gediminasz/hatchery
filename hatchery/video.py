@@ -78,36 +78,58 @@ def render() -> None:
     st.html("""
         <style>
         [data-testid="stHeader"],
-        [data-testid="InputInstructions"] {
+        .st-key-video_panel [data-testid="InputInstructions"] {
             display: none;
+        }
+        .st-key-video_panel h1 {
+            text-align: center;
+            color: var(--st-primary-color);
+            padding: 0.3rem 0 0.8rem;
+        }
+        .st-key-video_panel button,
+        .st-key-video_panel input {
+            min-height: 3.5rem;
+        }
+        .st-key-video_panel button [data-testid="stIconMaterial"] {
+            font-size: 1.65rem;
+        }
+        .st-key-video_panel button [data-testid="stMarkdownContainer"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
         }
         </style>
     """)
-    st.title("🎬")
+    with st.container(key="video_panel", border=True):
+        with st.form("video_download", border=False):
+            link = st.text_input(
+                "Video link", icon=":material/link:", label_visibility="collapsed",
+            )
+            submitted = st.form_submit_button(
+                "Prepare video", icon=":material/download:", type="primary", width="stretch",
+            )
 
-    with st.form("video_download"):
-        link = st.text_input("Video link", placeholder="🔗", label_visibility="collapsed")
-        submitted = st.form_submit_button("▶️", type="primary", width="stretch")
-
-    if submitted:
-        st.session_state.pop("video_download_file", None)
-        try:
-            url = video_url(link)
-        except ValueError:
-            st.warning("🔗 ❌")
-            return
-
-        with st.spinner("⏳", show_time=False):
+        if submitted:
+            st.session_state.pop("video_download_file", None)
             try:
-                st.session_state.video_download_file = download_video(url)
-            except (DownloadError, OSError):
-                logger.exception("Could not prepare video")
-                st.error("🎬 ❌")
+                url = video_url(link)
+            except ValueError:
+                st.warning(":material/link_off:")
                 return
 
-    if result := st.session_state.get("video_download_file"):
-        filename, data = result
-        st.download_button(
-            "⬇️", data, filename, "video/mp4",
-            on_click="ignore", type="primary", width="stretch",
-        )
+            with st.spinner(""):
+                try:
+                    st.session_state.video_download_file = download_video(url)
+                except (DownloadError, OSError):
+                    logger.exception("Could not prepare video")
+                    st.error(":material/error:")
+                    return
+
+        if result := st.session_state.get("video_download_file"):
+            filename, data = result
+            st.download_button(
+                "Save video", data, filename, "video/mp4", icon=":material/download:",
+                on_click="ignore", type="secondary", width="stretch",
+            )
