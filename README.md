@@ -1,6 +1,6 @@
 # Hatchery
 
-Hatchery is a Streamlit app for small browser-based utilities. The video downloader is the first one. Paste a Facebook or YouTube link into the link field, click the play icon to prepare the video, then click the download icon to save the MP4. Hatchery disables Streamlit’s first-run email prompt and usage tracking.
+Hatchery is a Streamlit app for small browser-based utilities. The video downloader is the first one. Paste a video link into the link field, click the checkmark to prepare the video, then click the download icon to save the MP4. Hatchery disables Streamlit’s first-run email prompt and usage tracking.
 
 ## Run locally
 
@@ -28,4 +28,4 @@ If a video site changes and downloads stop working, add `--upgrade-package yt-dl
 
 ## What it downloads
 
-The app handles a single public Facebook or YouTube video at a time, including Facebook Watch, Reels, and YouTube Shorts, and saves an MP4 up to 100 MB, capped at 720p when resolution is available. Use it for videos you have permission to download. Temporary files are removed after each attempt. The latest download stays in memory for the browser session so you can save it.
+The app accepts links supported by yt-dlp, including Facebook Watch, Reels, and YouTube Shorts. It saves one video per request as an MP4 up to 100 MB, capped at 720p when resolution is available. Use it for videos you have permission to download. Temporary files are removed after each attempt. The latest download stays in memory for the browser session so you can save it.
